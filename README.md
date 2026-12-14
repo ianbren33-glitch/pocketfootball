@@ -1,27 +1,22 @@
-# Football Dynasty Online Relay (optimized)
+# Football Dynasty Online Relay – Ready-up Fix
 
-Node.js 18+ WebSocket relay for two-player Football Dynasty matches. The server hosts private rooms, room codes, ready checks, chat, player input relay, and the host-authoritative game-state relay.
+This server is the same room and gameplay relay with an explicit ready acknowledgement added.
 
-## Deploy/update
+## Deploy
+1. Replace the existing server repository's `server.js` with this `server.js`.
+2. Keep the existing `package.json` (also included here) or replace it with the included version.
+3. In Render, keep build command `npm install` and start command `npm start`.
+4. Redeploy the existing Web Service. Your public Render URL does not change.
+5. Both players should open `Football_Dynasty_v7_Online_Head_to_Head_Performance_Fixed_v3.html`.
 
-1. Upload `server.js`, `package.json`, and this README to your server repository.
-2. Use build command `npm install` and start command `npm start`.
-3. Redeploy the Render web service.
-4. Both players open the same updated Football Dynasty HTML file and connect to the same `wss://` address.
+## What changed
+- The server now sends a `ready-updated` acknowledgement to the player who clicked Ready.
+- It still broadcasts `room-state` to both players, preserving the shared authoritative ready flags.
+- The browser build updates the local button immediately and then reconciles with server state.
 
 ## Local run
-
 ```bash
 npm install
 npm start
 ```
-
-The server listens on `PORT` (default 3000). `GET /health` returns a basic health status.
-
-## Performance behavior
-
-The relay discards old `snapshot` messages when a recipient's WebSocket send buffer is above 96 KB. Player input, play calls, room state, and chat messages are not discarded by this rule. Compression is disabled because gameplay snapshots are small and compression adds CPU cost on low-powered hosts.
-
-## Notes
-
-This is a relay, not a game simulation server. The host's browser runs the authoritative football simulation. The guest sends controller actions and receives live snapshots.
+Health check: `GET /health`.

@@ -115,7 +115,11 @@ wss.on('connection', ws => {
 
     if (msg.type === 'ready') {
       room[state.role].ready = !!msg.ready;
-      broadcast(room, { type: 'room-state', players: playersView(room) });
+      const players = playersView(room);
+      // Explicit acknowledgement lets the requesting client update immediately,
+      // while room-state keeps both lobby screens synchronized.
+      send(ws, { type: 'ready-updated', role: state.role, ready: room[state.role].ready, players });
+      broadcast(room, { type: 'room-state', players });
       return;
     }
 
