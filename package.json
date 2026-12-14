@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Room and message relay server for Football Dynasty Online",
-  "main": "Football_Dynasty_Online_Server.js",
+  "main": "server.js",
   "scripts": {
-    "start": "node Football_Dynasty_Online_Server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "ws": "^8.18.0"
